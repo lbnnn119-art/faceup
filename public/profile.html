@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FACEUP — Личный кабинет</title>
+  <link rel="stylesheet" href="public/css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="header__catalog" href="index.html">
+        <img class="header__burger-img" src="img/бургменю.svg" alt="">
+        <span>Весь каталог</span>
+      </a>
+
+      <a class="header__logo" href="index.html">
+        <img src="img/лого.svg" alt="FACEUP">
+      </a>
+
+      <form class="header__search" action="index.html" role="search">
+        <button class="header__search-btn" type="submit" aria-label="Поиск">
+          <img src="img/поиск.svg" alt="">
+        </button>
+        <input class="header__search-input" type="search" aria-label="Поле поиска">
+      </form>
+
+      <div class="header__actions">
+        <a class="header__icon-link" href="#" aria-label="Корзина">
+          <img src="img/корзина.svg" alt="">
+        </a>
+
+        <a class="header__login" href="profile.html">
+          <img src="img/вход.svg" alt="">
+          <span>log in</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="profile-page">
+    <aside class="profile-sidebar">
+      <button class="profile-sidebar__link profile-sidebar__link--active" type="button" id="editTabBtn">
+        Редактирование<br>профиля
+      </button>
+      <button class="profile-sidebar__logout" type="button" id="logoutBtn">
+        Выйти
+      </button>
+    </aside>
+
+    <section class="profile-content">
+      <h1 class="profile-title">Личный кабинет</h1>
+
+      <div class="profile-card">
+        <form class="profile-form" id="profileForm">
+          <div class="profile-form__group">
+            <label class="profile-form__label" for="fullName">Имя и фамилия</label>
+            <input class="profile-form__input" id="fullName" type="text">
+          </div>
+
+          <div class="profile-form__group">
+            <label class="profile-form__label" for="phone">Телефон</label>
+            <input class="profile-form__input" id="phone" type="tel">
+          </div>
+
+          <div class="profile-form__group">
+            <label class="profile-form__label" for="email">Email</label>
+            <input class="profile-form__input" id="email" type="email">
+          </div>
+
+          <div class="profile-form__group">
+            <label class="profile-form__label" for="password">Пароль</label>
+            <input class="profile-form__input" id="password" type="password">
+          </div>
+
+          <button class="profile-form__save" type="submit">Сохранить</button>
+        </form>
+      </div>
+
+      <div class="profile-delete">
+        <p class="profile-delete__title">УДАЛЕНИЕ ПРОФИЛЯ</p>
+        <button class="profile-delete__btn" type="button" id="deleteProfileBtn">Удалить</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__info">
+        <div class="footer__row">
+          <img class="footer__icon" src="img/call.svg" alt="">
+          <a class="footer__link" href="#">Контакты</a>
+          <a class="footer__link" href="#">О нас</a>
+        </div>
+        <div class="footer__row">
+          <img class="footer__icon" src="img/адрес.svg" alt="">
+          <span class="footer__address">Г. Москва, улица Ладожская 8</span>
+        </div>
+      </div>
+
+      <a class="footer__logo" href="index.html">
+        <img src="img/лого.svg" alt="FACEUP">
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const profileForm = document.getElementById("profileForm");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const deleteProfileBtn = document.getElementById("deleteProfileBtn");
+
+    profileForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("Данные профиля сохранены");
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      localStorage.removeItem("faceupAuth");
+      window.location.href = "index.html";
+    });
+
+    deleteProfileBtn.addEventListener("click", () => {
+      if (confirm("Удалить профиль?")) {
+        localStorage.removeItem("faceupAuth");
+        localStorage.removeItem("faceupLogin");
+        window.location.href = "index.html";
+      }
+    });
+  </script>
+</body>
+</html>
