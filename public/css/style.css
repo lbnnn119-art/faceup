@@ -151,7 +151,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("img/баннер 2.svg") center / 100% 115% no-repeat;
+  background: url("../../img/баннер 2.svg") center / 100% 115% no-repeat;
   pointer-events: none;
 }
 
@@ -180,7 +180,7 @@ a {
 .brands {
   position: relative;
   width: 100%;
-  background: url("img/навиг по брендам.svg") bottom center / 100% auto no-repeat;
+  background: url("../../img/навиг по брендам.svg") bottom center / 100% auto no-repeat;
   padding: clamp(16px, 2vw, 28px) clamp(16px, 4vw, 48px) clamp(56px, 8vw, 115px);
 }
 
@@ -268,17 +268,17 @@ a {
 }
 
 .collection-card--new {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("img/new.svg");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("../../img/new.svg");
 }
 
 .collection-card--sale {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("img/sale.svg");
+  background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url("../../img/sale.svg");
 }
 
 .collection-card__badge {
   width: clamp(160px, 21vw, 295px);
   min-height: clamp(50px, 6.5vw, 92px);
-  background: url("img/заг баннер3.svg") center / 100% 100% no-repeat;
+  background: url("../../img/заг баннер3.svg") center / 100% 100% no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -324,7 +324,7 @@ a {
   width: 100%;
   max-width: clamp(320px, 44vw, 540px);
   min-height: clamp(460px, 52vw, 660px);
-  background: url("img/рамка авториз и регистр.svg") center / 120% 100% no-repeat;
+  background: url("../../img/рамка авториз и регистр.svg") center / 120% 100% no-repeat;
   padding: clamp(24px, 3.2vw, 42px);
   display: flex;
 }
@@ -450,7 +450,7 @@ a {
   width: 100%;
   max-width: clamp(320px, 54vw, 680px);
   min-height: clamp(500px, 58vw, 740px);
-  background: url("img/блок личный кабинет.svg") center / 100% 100% no-repeat;
+  background: url("../../img/блок личный кабинет.svg") center / 100% 100% no-repeat;
   padding: clamp(24px, 3.4vw, 46px);
   display: flex;
 }
