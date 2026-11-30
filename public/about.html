@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FACEUP — О нас</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a class="header__catalog" href="catalog.html">
+          <img class="header__burger-img" src="images/бургменю.svg" alt="">
+          <span>Весь каталог</span>
+        </a>
+      </nav>
+
+      <a class="header__logo" href="index.html">
+        <img src="images/лого.svg" alt="FACEUP">
+      </a>
+
+      <form class="header__search" action="catalog.html" role="search">
+        <button class="header__search-btn" type="submit" aria-label="Поиск">
+          <img src="images/поиск.svg" alt="">
+        </button>
+        <input class="header__search-input" type="search" aria-label="Поле поиска">
+      </form>
+
+      <div class="header__actions">
+        <a class="header__icon-link" href="cart.html" aria-label="Корзина">
+          <img src="images/корзина.svg" alt="">
+        </a>
+
+        <a class="header__login" href="profile.html">
+          <img src="images/вход.svg" alt="">
+          <span id="loginLabel">log in</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="info-page">
+    <div class="container info-page__inner">
+      <h1 class="info-page__title">О нас</h1>
+      <p class="about-lead">
+        Команда скейтшопа FACEUP приветствует тебя и предлагает окунуться в мир скейтбординга и всего, что его окружает.
+      </p>
+
+      <section class="about-rows" aria-label="О скейтшопе FACEUP">
+        <div class="about-row">
+          <article class="about-box">
+            <p class="about-box__text">
+              Скейтбординг — не про большие деньги и модные бутики. Для нас это фан, прикол и расслабленное настроение, а не олимпийский спорт с судьями и баллами. Это катание на парковках с друзьями, самодельные скейтпарки, локальные контесты, тёплые солнечные дни на доске и долгие зимние вечера в ожидании нового сезона.
+            </p>
+          </article>
+
+          <figure class="about-photo">
+            <img src="images/about-shop.png" alt="Скейтшоп FACEUP с досками и одеждой">
+          </figure>
+        </div>
+
+        <div class="about-row about-row--reverse">
+          <article class="about-box">
+            <p class="about-box__text">
+              Мы активно участвуем в скейт-жизни коммьюнити: поддерживаем и помогаем организовывать контесты, выставки и мероприятия. Отдельная гордость — скейт-команда FACEUP: райдеры, которых мы поддерживаем и развиваем. Ребята, как и мы, преданы делу и любят скейтбординг больше всего на свете.
+            </p>
+          </article>
+
+          <figure class="about-photo">
+            <img src="images/about-decks.png" alt="Стена с коллекцией скейтбордов в магазине">
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__info">
+        <nav class="footer__row" aria-label="Навигация в подвале">
+          <img class="footer__icon" src="images/call.svg" alt="">
+          <a class="footer__link" href="contacts.html">Контакты</a>
+          <a class="footer__link" href="about.html">О нас</a>
+        </nav>
+        <div class="footer__row">
+          <img class="footer__icon" src="images/адрес.svg" alt="">
+          <span class="footer__address">Г. Москва, улица Ладожская 8</span>
+        </div>
+      </div>
+
+      <a class="footer__logo" href="index.html">
+        <img src="images/лого.svg" alt="FACEUP">
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

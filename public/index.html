@@ -4,34 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FACEUP — Главная</title>
+  <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="header">
-    <div class="header__inner">
-      <button class="header__catalog" type="button">
-        <img class="header__burger-img" src="../img/бургменю.svg" alt="">
-        <span>Весь каталог</span>
-      </button>
+    <div class="container header__inner">
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a class="header__catalog" href="catalog.html">
+          <img class="header__burger-img" src="images/бургменю.svg" alt="">
+          <span>Весь каталог</span>
+        </a>
+      </nav>
 
       <a class="header__logo" href="index.html">
-        <img src="../img/лого.svg" alt="FACEUP">
+        <img src="images/лого.svg" alt="FACEUP">
       </a>
 
-      <form class="header__search" action="#" role="search">
+      <form class="header__search" action="catalog.html" role="search">
         <button class="header__search-btn" type="submit" aria-label="Поиск">
-          <img src="../img/поиск.svg" alt="">
+          <img src="images/поиск.svg" alt="">
         </button>
         <input class="header__search-input" type="search" aria-label="Поле поиска">
       </form>
 
       <div class="header__actions">
         <a class="header__icon-link" href="#" aria-label="Корзина">
-          <img src="../img/корзина.svg" alt="">
+          <img src="images/корзина.svg" alt="">
         </a>
 
         <button class="header__login" type="button" id="openAuthBtn">
-          <img src="../img/вход.svg" alt="">
+          <img src="images/вход.svg" alt="">
           <span id="loginLabel">log in</span>
         </button>
       </div>
@@ -39,78 +42,96 @@
   </header>
 
   <main>
-    <div class="promo-bar">11.11 скидки до 50%</div>
+    <div class="promo-bar">
+      <div class="container">11.11 скидки до 50%</div>
+    </div>
 
-    <section class="hero-scribble">
-      <div class="hero-scribble__grid">
-        <div class="hero-scribble__card"><img src="../img/dog.svg" alt="Собака на скейтборде"></div>
-        <div class="hero-scribble__card"><img src="../img/cat.svg" alt="Кот на скейтборде"></div>
-        <div class="hero-scribble__card"><img src="../img/bunny.svg" alt="Кролик на скейтборде"></div>
-        <div class="hero-scribble__card"><img src="../img/cat ollie.svg" alt="Кот делает олли"></div>
+    <section class="hero-scribble" aria-label="Популярные иллюстрации">
+      <div class="container">
+        <div class="hero-scribble__grid">
+          <article class="hero-scribble__card">
+            <img src="images/dog.svg" alt="Собака на скейтборде">
+          </article>
+          <article class="hero-scribble__card">
+            <img src="images/cat.svg" alt="Кот на скейтборде">
+          </article>
+          <article class="hero-scribble__card">
+            <img src="images/bunny.svg" alt="Кролик на скейтборде">
+          </article>
+          <article class="hero-scribble__card">
+            <img src="images/cat ollie.svg" alt="Кот делает олли">
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="brands">
-      <div class="brands__list">
-        <a class="brands__item" href="#"><img src="../img/brand/globe.svg" alt="Globe"></a>
-        <a class="brands__item" href="#"><img src="../img/brand/santa.png" alt="Santa Cruz"></a>
-        <a class="brands__item brands__item--vans" href="#"><img src="../img/brand/vans.svg" alt="Vans"></a>
-        <a class="brands__item" href="#"><img src="../img/brand/fallen.png" alt="Fallen"></a>
+    <section class="brands" aria-label="Бренды">
+      <div class="container">
+        <nav class="brands__list" aria-label="Навигация по брендам">
+          <a class="brands__item" href="catalog.html"><img src="images/brand/globe.svg" alt="Globe"></a>
+          <a class="brands__item" href="catalog.html"><img src="images/brand/santa.png" alt="Santa Cruz"></a>
+          <a class="brands__item brands__item--vans" href="catalog.html"><img src="images/brand/vans.svg" alt="Vans"></a>
+          <a class="brands__item" href="catalog.html"><img src="images/brand/fallen.png" alt="Fallen"></a>
+        </nav>
       </div>
     </section>
 
-    <section class="collections">
-      <div class="collections__wrap">
+    <section class="collections" aria-label="Коллекции">
+      <div class="container collections__wrap">
         <button class="collections__arrow collections__arrow--prev" type="button" aria-label="Назад">
-          <img src="../img/кнопка.svg" alt="">
+          <img src="images/кнопка.svg" alt="">
         </button>
 
         <div class="collections__grid">
-          <a class="collection-card collection-card--new" href="#">
-            <div class="collection-card__badge">
-              <span>NEW</span>
-            </div>
-            <h2 class="collection-card__title">Поставка новых<br>коллекций</h2>
-            <p class="collection-card__sub">новые доски, подвески, кеды</p>
-          </a>
+          <article class="collection-card collection-card--new">
+            <a class="collection-card__link" href="catalog.html">
+              <div class="collection-card__badge">
+                <span>NEW</span>
+              </div>
+              <h2 class="collection-card__title">Поставка новых<br>коллекций</h2>
+              <p class="collection-card__sub">новые доски, подвески, кеды</p>
+            </a>
+          </article>
 
-          <a class="collection-card collection-card--sale" href="#">
-            <div class="collection-card__badge">
-              <span>SALE</span>
-            </div>
-            <h2 class="collection-card__title">Ликвидация старых<br>коллекций</h2>
-            <p class="collection-card__sub">Распродажа до 70%</p>
-          </a>
+          <article class="collection-card collection-card--sale">
+            <a class="collection-card__link" href="catalog.html">
+              <div class="collection-card__badge">
+                <span>SALE</span>
+              </div>
+              <h2 class="collection-card__title">Ликвидация старых<br>коллекций</h2>
+              <p class="collection-card__sub">Распродажа до 70%</p>
+            </a>
+          </article>
         </div>
 
         <button class="collections__arrow collections__arrow--next" type="button" aria-label="Вперёд">
-          <img src="../img/кнопка.svg" alt="">
+          <img src="images/кнопка.svg" alt="">
         </button>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer__inner">
+    <div class="container footer__inner">
       <div class="footer__info">
+        <nav class="footer__row" aria-label="Навигация в подвале">
+          <img class="footer__icon" src="images/call.svg" alt="">
+          <a class="footer__link" href="contacts.html">Контакты</a>
+          <a class="footer__link" href="about.html">О нас</a>
+        </nav>
         <div class="footer__row">
-          <img class="footer__icon" src="../img/call.svg" alt="">
-          <a class="footer__link" href="#">Контакты</a>
-          <a class="footer__link" href="#">О нас</a>
-        </div>
-        <div class="footer__row">
-          <img class="footer__icon" src="../img/адрес.svg" alt="">
+          <img class="footer__icon" src="images/адрес.svg" alt="">
           <span class="footer__address">Г. Москва, улица Ладожская 8</span>
         </div>
       </div>
 
       <a class="footer__logo" href="index.html">
-        <img src="../img/лого.svg" alt="FACEUP">
+        <img src="images/лого.svg" alt="FACEUP">
       </a>
     </div>
   </footer>
 
-  <div class="auth-modal" id="authModal" hidden>
+<div class="auth-modal" id="authModal" hidden>
     <div class="auth-modal__backdrop" id="authBackdrop"></div>
     <div class="auth-modal__box">
       <div class="auth-modal__inner">
@@ -199,5 +220,7 @@
       loginLabel.textContent = "кабинет";
     }
   </script>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

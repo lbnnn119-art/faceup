@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FACEUP — Корзина</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a class="header__catalog" href="catalog.html">
+          <img class="header__burger-img" src="images/бургменю.svg" alt="">
+          <span>Весь каталог</span>
+        </a>
+      </nav>
+
+      <a class="header__logo" href="index.html">
+        <img src="images/лого.svg" alt="FACEUP">
+      </a>
+
+      <form class="header__search" action="catalog.html" role="search">
+        <button class="header__search-btn" type="submit" aria-label="Поиск">
+          <img src="images/поиск.svg" alt="">
+        </button>
+        <input class="header__search-input" type="search" aria-label="Поле поиска">
+      </form>
+
+      <div class="header__actions">
+        <a class="header__icon-link header__icon-link--active" href="cart.html" aria-label="Корзина">
+          <img src="images/корзина.svg" alt="">
+        </a>
+
+        <a class="header__login" href="profile.html">
+          <img src="images/вход.svg" alt="">
+          <span id="loginLabel">log in</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart-page">
+    <div class="container cart-page__grid">
+      <section class="cart-items" aria-label="Товары в корзине">
+        <div class="cart-items__top">
+          <button class="cart-clear-btn" type="button" id="clearCartBtn">
+            <img class="cart-clear-btn__icon" src="images/trash 1.svg" alt="">
+            <span class="cart-clear-btn__text">Удалить всё</span>
+          </button>
+        </div>
+
+        <div class="cart-items__list" id="cartList">
+          <article class="cart-item" data-price="6500">
+            <div class="cart-item__img-wrap">
+              <img src="images/products/deck-santa.png" alt="8’ Screaming Hand Santa Cruz Skateboard Deck">
+            </div>
+
+            <div class="cart-item__info">
+              <h2 class="cart-item__title">8’ Screaming Hand Santa Cruz Skateboard Deck</h2>
+              <div class="cart-item__bottom">
+                <p class="cart-item__price"><strong>6 500</strong> рублей</p>
+                <div class="cart-item__qty">
+                  <button class="cart-item__qty-btn" type="button" data-action="minus">-</button>
+                  <span class="cart-item__qty-val">1</span>
+                  <button class="cart-item__qty-btn" type="button" data-action="plus">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="cart-item" data-price="9900">
+            <div class="cart-item__img-wrap">
+              <img src="images/products/shoes-fallen.png" alt="Кеды Fallen Patriot X Blood Wizard - Blood Red/Black/Dark Gum">
+            </div>
+
+            <div class="cart-item__info">
+              <h2 class="cart-item__title">Кеды Fallen Patriot X Blood Wizard - Blood Red/Black/Dark Gum</h2>
+              <div class="cart-item__bottom">
+                <p class="cart-item__price"><strong>9 900</strong> рублей</p>
+                <div class="cart-item__qty">
+                  <button class="cart-item__qty-btn" type="button" data-action="minus">-</button>
+                  <span class="cart-item__qty-val">1</span>
+                  <button class="cart-item__qty-btn" type="button" data-action="plus">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="cart-item" data-price="6070">
+            <div class="cart-item__img-wrap">
+              <img src="images/products/shoes-vans.png" alt="Слипоны Vans Ua Classic Slip-On Navy Blue/White">
+            </div>
+
+            <div class="cart-item__info">
+              <h2 class="cart-item__title">Слипоны Vans Ua Classic Slip-On Navy Blue/White</h2>
+              <div class="cart-item__bottom">
+                <p class="cart-item__price"><strong>6 070</strong> рублей</p>
+                <div class="cart-item__qty">
+                  <button class="cart-item__qty-btn" type="button" data-action="minus">-</button>
+                  <span class="cart-item__qty-val">1</span>
+                  <button class="cart-item__qty-btn" type="button" data-action="plus">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="cart-summary" aria-label="Итого по заказу">
+        <h1 class="cart-summary__title">Корзина</h1>
+
+        <div class="cart-summary__box">
+          <p class="cart-summary__row">Товаров: <strong id="cartTotalCount">3</strong> шт</p>
+          <p class="cart-summary__row">Итого: <strong id="cartTotalPrice">22 470</strong> рублей</p>
+        </div>
+
+        <button class="cart-summary__order-btn" type="button" id="checkoutBtn">
+          Оформить заказ
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__info">
+        <nav class="footer__row" aria-label="Навигация в подвале">
+          <img class="footer__icon" src="images/call.svg" alt="">
+          <a class="footer__link" href="contacts.html">Контакты</a>
+          <a class="footer__link" href="about.html">О нас</a>
+        </nav>
+        <div class="footer__row">
+          <img class="footer__icon" src="images/адрес.svg" alt="">
+          <span class="footer__address">Г. Москва, улица Ладожская 8</span>
+        </div>
+      </div>
+
+      <a class="footer__logo" href="index.html">
+        <img src="images/лого.svg" alt="FACEUP">
+      </a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -4,35 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FACEUP — Личный кабинет</title>
+  <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="header">
-    <div class="header__inner">
-      <a class="header__catalog" href="index.html">
-        <img class="header__burger-img" src="../img/бургменю.svg" alt="">
-        <span>Весь каталог</span>
-      </a>
+    <div class="container header__inner">
+      <nav class="header__nav" aria-label="Основная навигация">
+        <a class="header__catalog" href="catalog.html">
+          <img class="header__burger-img" src="images/бургменю.svg" alt="">
+          <span>Весь каталог</span>
+        </a>
+      </nav>
 
       <a class="header__logo" href="index.html">
-        <img src="../img/лого.svg" alt="FACEUP">
+        <img src="images/лого.svg" alt="FACEUP">
       </a>
 
-      <form class="header__search" action="index.html" role="search">
+      <form class="header__search" action="catalog.html" role="search">
         <button class="header__search-btn" type="submit" aria-label="Поиск">
-          <img src="../img/поиск.svg" alt="">
+          <img src="images/поиск.svg" alt="">
         </button>
         <input class="header__search-input" type="search" aria-label="Поле поиска">
       </form>
 
       <div class="header__actions">
         <a class="header__icon-link" href="#" aria-label="Корзина">
-          <img src="../img/корзина.svg" alt="">
+          <img src="images/корзина.svg" alt="">
         </a>
 
         <a class="header__login" href="profile.html">
-          <img src="../img/вход.svg" alt="">
-          <span>log in</span>
+          <img src="images/вход.svg" alt="">
+          <span id="loginLabel">кабинет</span>
         </a>
       </div>
     </div>
@@ -40,70 +43,73 @@
 
   <main class="profile-page">
     <aside class="profile-sidebar">
-      <button class="profile-sidebar__link profile-sidebar__link--active" type="button" id="editTabBtn">
-        Редактирование<br>профиля
-      </button>
-      <button class="profile-sidebar__logout" type="button" id="logoutBtn">
-        Выйти
-      </button>
+      <nav class="profile-sidebar__nav" aria-label="Меню личного кабинета">
+        <button class="profile-sidebar__link profile-sidebar__link--active" type="button" id="editTabBtn">
+          Редактирование<br>профиля
+        </button>
+        <button class="profile-sidebar__logout" type="button" id="logoutBtn">
+          Выйти
+        </button>
+      </nav>
     </aside>
 
     <section class="profile-content">
-      <h1 class="profile-title">Личный кабинет</h1>
+      <div class="container profile-content__inner">
+        <h1 class="profile-title">Личный кабинет</h1>
 
-      <div class="profile-card">
-        <form class="profile-form" id="profileForm">
-          <div class="profile-form__group">
-            <label class="profile-form__label" for="fullName">Имя и фамилия</label>
-            <input class="profile-form__input" id="fullName" type="text">
-          </div>
+        <article class="profile-card">
+          <form class="profile-form" id="profileForm">
+            <div class="profile-form__group">
+              <label class="profile-form__label" for="fullName">Имя и фамилия</label>
+              <input class="profile-form__input" id="fullName" type="text">
+            </div>
 
-          <div class="profile-form__group">
-            <label class="profile-form__label" for="phone">Телефон</label>
-            <input class="profile-form__input" id="phone" type="tel">
-          </div>
+            <div class="profile-form__group">
+              <label class="profile-form__label" for="phone">Телефон</label>
+              <input class="profile-form__input" id="phone" type="tel">
+            </div>
 
-          <div class="profile-form__group">
-            <label class="profile-form__label" for="email">Email</label>
-            <input class="profile-form__input" id="email" type="email">
-          </div>
+            <div class="profile-form__group">
+              <label class="profile-form__label" for="email">Email</label>
+              <input class="profile-form__input" id="email" type="email">
+            </div>
 
-          <div class="profile-form__group">
-            <label class="profile-form__label" for="password">Пароль</label>
-            <input class="profile-form__input" id="password" type="password">
-          </div>
+            <div class="profile-form__group">
+              <label class="profile-form__label" for="password">Пароль</label>
+              <input class="profile-form__input" id="password" type="password">
+            </div>
 
-          <button class="profile-form__save" type="submit">Сохранить</button>
-        </form>
-      </div>
+            <button class="profile-form__save" type="submit">Сохранить</button>
+          </form>
+        </article>
 
-      <div class="profile-delete">
-        <p class="profile-delete__title">УДАЛЕНИЕ ПРОФИЛЯ</p>
-        <button class="profile-delete__btn" type="button" id="deleteProfileBtn">Удалить</button>
+        <article class="profile-delete">
+          <h2 class="profile-delete__title">УДАЛЕНИЕ ПРОФИЛЯ</h2>
+          <button class="profile-delete__btn" type="button" id="deleteProfileBtn">Удалить</button>
+        </article>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer__inner">
+    <div class="container footer__inner">
       <div class="footer__info">
+        <nav class="footer__row" aria-label="Навигация в подвале">
+          <img class="footer__icon" src="images/call.svg" alt="">
+          <a class="footer__link" href="contacts.html">Контакты</a>
+          <a class="footer__link" href="about.html">О нас</a>
+        </nav>
         <div class="footer__row">
-          <img class="footer__icon" src="../img/call.svg" alt="">
-          <a class="footer__link" href="#">Контакты</a>
-          <a class="footer__link" href="#">О нас</a>
-        </div>
-        <div class="footer__row">
-          <img class="footer__icon" src="../img/адрес.svg" alt="">
+          <img class="footer__icon" src="images/адрес.svg" alt="">
           <span class="footer__address">Г. Москва, улица Ладожская 8</span>
         </div>
       </div>
 
       <a class="footer__logo" href="index.html">
-        <img src="../img/лого.svg" alt="FACEUP">
+        <img src="images/лого.svg" alt="FACEUP">
       </a>
     </div>
   </footer>
-
   <script>
     const profileForm = document.getElementById("profileForm");
     const logoutBtn = document.getElementById("logoutBtn");
@@ -127,5 +133,7 @@
       }
     });
   </script>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
