@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FACEUP — Каталог</title>
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="header">
     <div class="container header__inner">
       <nav class="header__nav" aria-label="Основная навигация">
-        <a class="header__catalog" href="catalog.html">
+        <a class="header__catalog" href="catalog.html" id="catalogMenuToggle">
           <img class="header__burger-img" src="images/бургменю.svg" alt="">
           <span>Весь каталог</span>
         </a>
@@ -21,11 +21,11 @@
         <img src="images/лого.svg" alt="FACEUP">
       </a>
 
-      <form class="header__search" action="catalog.html" role="search">
+      <form class="header__search" action="catalog.html" role="search" id="headerSearchForm">
         <button class="header__search-btn" type="submit" aria-label="Поиск">
           <img src="images/поиск.svg" alt="">
         </button>
-        <input class="header__search-input" type="search" aria-label="Поле поиска">
+        <input class="header__search-input" id="headerSearchInput" type="search" aria-label="Поле поиска">
       </form>
 
       <div class="header__actions">
@@ -35,89 +35,79 @@
 
         <a class="header__login" href="profile.html">
           <img src="images/вход.svg" alt="">
-          <span>log in</span>
+          <span id="loginLabel">log in</span>
         </a>
       </div>
     </div>
   </header>
 
+<div class="catalog-dropdown" id="catalogDropdown" hidden>
+    <div class="container catalog-dropdown__inner">
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Бренды:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?brand=globe">• Globe</a></li>
+          <li><a href="catalog.html?brand=santa-cruz">• Santa Cruz</a></li>
+          <li><a href="catalog.html?brand=fallen">• Fallen</a></li>
+          <li><a href="catalog.html?brand=vans">• Vans</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Скейтбординг:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=completes">• Скейтборды в сборе</a></li>
+          <li><a href="catalog.html?category=decks">• Деки</a></li>
+          <li><a href="catalog.html?category=griptape">• Шкурки для скейта</a></li>
+          <li><a href="catalog.html?category=wheels">• Колёса для скейта</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Обувь:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=shoes">• Кеды</a></li>
+          <li><a href="catalog.html?category=slip-ons">• Слипоны</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <main class="catalog-page">
     <div class="container catalog-page__inner">
-      <section class="brand-banner" aria-label="О бренде Globe">
-        <img class="brand-banner__logo" src="images/brand/globe.svg" alt="Globe">
-        <p class="brand-banner__desc">
-          Globe — австралийский бренд скейтбордов, обуви и одежды. Деки прессуют на прочном эпоксидном клее. Основан в Мельбурне тремя братьями в 1994 году. Начинали с местного рынка, сейчас торгуют более чем в 100 странах.
-        </p>
+      <section class="brand-banner" aria-label="Информация о бренде">
+        <img class="brand-banner__logo" id="brandLogo" src="images/brand/globe.svg" alt="Globe">
+        <p class="brand-banner__desc" id="brandDescription"></p>
+      </section>
+
+      <section class="catalog-filters" aria-label="Фильтры каталога">
+        <div class="catalog-filters__group">
+          <label class="catalog-filters__label" for="brandFilter">Бренд:</label>
+          <select class="catalog-filters__select" id="brandFilter">
+            <option value="all">Все бренды</option>
+            <option value="globe">Globe</option>
+            <option value="santa-cruz">Santa Cruz</option>
+            <option value="vans">Vans</option>
+            <option value="fallen">Fallen</option>
+          </select>
+        </div>
+
+        <div class="catalog-filters__group">
+          <label class="catalog-filters__label" for="categoryFilter">Товар:</label>
+          <select class="catalog-filters__select" id="categoryFilter">
+            <option value="all">Все товары</option>
+            <option value="completes">Скейтборды в сборе</option>
+            <option value="decks">Деки</option>
+            <option value="griptape">Шкурки для скейта</option>
+            <option value="wheels">Колёса для скейта</option>
+            <option value="shoes">Кеды</option>
+            <option value="slip-ons">Слипоны</option>
+          </select>
+        </div>
       </section>
 
       <section class="products-section" aria-label="Товары каталога">
-        <div class="products-grid">
-          <article class="product-card">
-            <div class="product-card__frame">
-              <div class="product-card__img-box">
-                <img src="images/products/globe-grip-death.png" alt="Шкурка для скейта 11' Globe Death Mob">
-              </div>
-            </div>
-            <h2 class="product-card__title">Шкурка для скейта 11' Globe Death Mob</h2>
-            <p class="product-card__price">700 рублей</p>
-            <a class="product-card__btn" href="cart.html">Добавить в корзину</a>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__frame">
-              <div class="product-card__img-box">
-                <img src="images/products/globe-wheels-pink.png" alt="Колеса для скейта Globe Drifter Wheel 70 Pink">
-              </div>
-            </div>
-            <h2 class="product-card__title">Колеса для скейта Globe Drifter Wheel 70 Pink</h2>
-            <p class="product-card__price">4 000 рублей</p>
-            <a class="product-card__btn" href="cart.html">Добавить в корзину</a>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__frame">
-              <div class="product-card__img-box">
-                <img src="images/products/globe-complete-insignia.png" alt="Скейт в сборе 7.75' G1 Insignia (Maple/Thornbush) Globe">
-              </div>
-            </div>
-            <h2 class="product-card__title">Скейт в сборе 7.75' G1 Insignia (Maple/Thornbush) Globe</h2>
-            <p class="product-card__price">9 000 рублей</p>
-            <a class="product-card__btn" href="cart.html">Добавить в корзину</a>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__frame">
-              <div class="product-card__img-box">
-                <img src="images/products/globe-wheels-blue.png" alt="Колеса для скейта Globe Drifter Wheel 70 Blue">
-              </div>
-            </div>
-            <h2 class="product-card__title">Колеса для скейта Globe Drifter Wheel 70 Blue</h2>
-            <p class="product-card__price">4 000 рублей</p>
-            <a class="product-card__btn" href="cart.html">Добавить в корзину</a>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__frame">
-              <div class="product-card__img-box">
-                <img src="images/products/globe-complete-redline.png" alt="Скейт в сборе 8' G1 Full On Redline Globe">
-              </div>
-            </div>
-            <h2 class="product-card__title">Скейт в сборе 8' G1 Full On Redline Globe</h2>
-            <p class="product-card__price">8 000 рублей</p>
-            <a class="product-card__btn" href="cart.html">Добавить в корзину</a>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__frame">
-              <div class="product-card__img-box">
-                <img src="images/products/globe-grip-assort.png" alt="Шкурка для скейта Globe Grip N' Stick Assort">
-              </div>
-            </div>
-            <h2 class="product-card__title">Шкурка для скейта Globe Grip N' Stick Assort</h2>
-            <p class="product-card__price">400 рублей</p>
-            <a class="product-card__btn" href="cart.html">Добавить в корзину</a>
-          </article>
-        </div>
+        <div class="products-grid" id="productsGrid"></div>
       </section>
     </div>
   </main>
@@ -141,5 +131,7 @@
       </a>
     </div>
   </footer>
+
+  <script src="js/script.js"></script>
 </body>
 </html>

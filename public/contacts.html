@@ -41,6 +41,38 @@
     </div>
   </header>
 
+<div class="catalog-dropdown" id="catalogDropdown" hidden>
+    <div class="container catalog-dropdown__inner">
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Бренды:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?brand=globe">• Globe</a></li>
+          <li><a href="catalog.html?brand=santa-cruz">• Santa Cruz</a></li>
+          <li><a href="catalog.html?brand=fallen">• Fallen</a></li>
+          <li><a href="catalog.html?brand=vans">• Vans</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Скейтбординг:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=completes">• Скейтборды в сборе</a></li>
+          <li><a href="catalog.html?category=decks">• Деки</a></li>
+          <li><a href="catalog.html?category=griptape">• Шкурки для скейта</a></li>
+          <li><a href="catalog.html?category=wheels">• Колёса для скейта</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Обувь:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=shoes">• Кеды</a></li>
+          <li><a href="catalog.html?category=slip-ons">• Слипоны</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <main class="info-page">
     <div class="container info-page__inner">
       <h1 class="info-page__title">Контакты</h1>
@@ -76,6 +108,41 @@
           </iframe>
         </div>
       </section>
+
+      <section class="feedback-section" aria-label="Обратная связь">
+        <h2 class="info-page__title">Обратная связь</h2>
+
+        <form class="feedback-form" id="feedbackForm" novalidate>
+          <div class="feedback-form__group">
+            <label class="feedback-form__label" for="feedbackName">Имя</label>
+            <input class="feedback-form__input" id="feedbackName" name="name" type="text" placeholder="Ваше имя">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="feedback-form__group">
+            <label class="feedback-form__label" for="feedbackEmail">Email</label>
+            <input class="feedback-form__input" id="feedbackEmail" name="email" type="email" placeholder="example@mail.ru">
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+
+          <div class="feedback-form__group">
+            <label class="feedback-form__label" for="feedbackMessage">Сообщение</label>
+            <textarea class="feedback-form__textarea" id="feedbackMessage" name="message" rows="4" placeholder="Напишите ваш вопрос..."></textarea>
+            <span class="form-error" aria-live="polite"></span>
+          </div>
+
+          <button class="feedback-form__submit" type="submit">Отправить</button>
+        </form>
+      </section>
+
+      <div class="success-modal" id="successModal" hidden role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+        <div class="success-modal__backdrop" id="successBackdrop"></div>
+        <div class="success-modal__box">
+          <button class="success-modal__close" type="button" id="closeSuccessBtn" aria-label="Закрыть окно">×</button>
+          <h2 class="success-modal__title" id="successModalTitle">Сообщение отправлено</h2>
+          <p class="success-modal__text">Спасибо! Команда FACEUP свяжется с вами в ближайшее время.</p>
+        </div>
+      </div>
     </div>
   </main>
 

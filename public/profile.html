@@ -29,7 +29,7 @@
       </form>
 
       <div class="header__actions">
-        <a class="header__icon-link" href="#" aria-label="Корзина">
+        <a class="header__icon-link" href="cart.html" aria-label="Корзина">
           <img src="images/корзина.svg" alt="">
         </a>
 
@@ -40,6 +40,38 @@
       </div>
     </div>
   </header>
+
+<div class="catalog-dropdown" id="catalogDropdown" hidden>
+    <div class="container catalog-dropdown__inner">
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Бренды:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?brand=globe">• Globe</a></li>
+          <li><a href="catalog.html?brand=santa-cruz">• Santa Cruz</a></li>
+          <li><a href="catalog.html?brand=fallen">• Fallen</a></li>
+          <li><a href="catalog.html?brand=vans">• Vans</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Скейтбординг:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=completes">• Скейтборды в сборе</a></li>
+          <li><a href="catalog.html?category=decks">• Деки</a></li>
+          <li><a href="catalog.html?category=griptape">• Шкурки для скейта</a></li>
+          <li><a href="catalog.html?category=wheels">• Колёса для скейта</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Обувь:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=shoes">• Кеды</a></li>
+          <li><a href="catalog.html?category=slip-ons">• Слипоны</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
   <main class="profile-page">
     <aside class="profile-sidebar">
@@ -110,29 +142,6 @@
       </a>
     </div>
   </footer>
-  <script>
-    const profileForm = document.getElementById("profileForm");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const deleteProfileBtn = document.getElementById("deleteProfileBtn");
-
-    profileForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      alert("Данные профиля сохранены");
-    });
-
-    logoutBtn.addEventListener("click", () => {
-      localStorage.removeItem("faceupAuth");
-      window.location.href = "index.html";
-    });
-
-    deleteProfileBtn.addEventListener("click", () => {
-      if (confirm("Удалить профиль?")) {
-        localStorage.removeItem("faceupAuth");
-        localStorage.removeItem("faceupLogin");
-        window.location.href = "index.html";
-      }
-    });
-  </script>
 
   <script src="js/script.js"></script>
 </body>

@@ -11,7 +11,7 @@
   <header class="header">
     <div class="container header__inner">
       <nav class="header__nav" aria-label="Основная навигация">
-        <a class="header__catalog" href="catalog.html">
+        <a class="header__catalog" href="catalog.html" id="catalogMenuToggle">
           <img class="header__burger-img" src="images/бургменю.svg" alt="">
           <span>Весь каталог</span>
         </a>
@@ -21,11 +21,11 @@
         <img src="images/лого.svg" alt="FACEUP">
       </a>
 
-      <form class="header__search" action="catalog.html" role="search">
+      <form class="header__search" action="catalog.html" role="search" id="headerSearchForm">
         <button class="header__search-btn" type="submit" aria-label="Поиск">
           <img src="images/поиск.svg" alt="">
         </button>
-        <input class="header__search-input" type="search" aria-label="Поле поиска">
+        <input class="header__search-input" id="headerSearchInput" type="search" aria-label="Поле поиска">
       </form>
 
       <div class="header__actions">
@@ -41,6 +41,38 @@
     </div>
   </header>
 
+<div class="catalog-dropdown" id="catalogDropdown" hidden>
+    <div class="container catalog-dropdown__inner">
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Бренды:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?brand=globe">• Globe</a></li>
+          <li><a href="catalog.html?brand=santa-cruz">• Santa Cruz</a></li>
+          <li><a href="catalog.html?brand=fallen">• Fallen</a></li>
+          <li><a href="catalog.html?brand=vans">• Vans</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Скейтбординг:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=completes">• Скейтборды в сборе</a></li>
+          <li><a href="catalog.html?category=decks">• Деки</a></li>
+          <li><a href="catalog.html?category=griptape">• Шкурки для скейта</a></li>
+          <li><a href="catalog.html?category=wheels">• Колёса для скейта</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Обувь:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=shoes">• Кеды</a></li>
+          <li><a href="catalog.html?category=slip-ons">• Слипоны</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <main class="cart-page">
     <div class="container cart-page__grid">
       <section class="cart-items" aria-label="Товары в корзине">
@@ -51,69 +83,15 @@
           </button>
         </div>
 
-        <div class="cart-items__list" id="cartList">
-          <article class="cart-item" data-price="6500">
-            <div class="cart-item__img-wrap">
-              <img src="images/products/deck-santa.png" alt="8’ Screaming Hand Santa Cruz Skateboard Deck">
-            </div>
-
-            <div class="cart-item__info">
-              <h2 class="cart-item__title">8’ Screaming Hand Santa Cruz Skateboard Deck</h2>
-              <div class="cart-item__bottom">
-                <p class="cart-item__price"><strong>6 500</strong> рублей</p>
-                <div class="cart-item__qty">
-                  <button class="cart-item__qty-btn" type="button" data-action="minus">-</button>
-                  <span class="cart-item__qty-val">1</span>
-                  <button class="cart-item__qty-btn" type="button" data-action="plus">+</button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="cart-item" data-price="9900">
-            <div class="cart-item__img-wrap">
-              <img src="images/products/shoes-fallen.png" alt="Кеды Fallen Patriot X Blood Wizard - Blood Red/Black/Dark Gum">
-            </div>
-
-            <div class="cart-item__info">
-              <h2 class="cart-item__title">Кеды Fallen Patriot X Blood Wizard - Blood Red/Black/Dark Gum</h2>
-              <div class="cart-item__bottom">
-                <p class="cart-item__price"><strong>9 900</strong> рублей</p>
-                <div class="cart-item__qty">
-                  <button class="cart-item__qty-btn" type="button" data-action="minus">-</button>
-                  <span class="cart-item__qty-val">1</span>
-                  <button class="cart-item__qty-btn" type="button" data-action="plus">+</button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="cart-item" data-price="6070">
-            <div class="cart-item__img-wrap">
-              <img src="images/products/shoes-vans.png" alt="Слипоны Vans Ua Classic Slip-On Navy Blue/White">
-            </div>
-
-            <div class="cart-item__info">
-              <h2 class="cart-item__title">Слипоны Vans Ua Classic Slip-On Navy Blue/White</h2>
-              <div class="cart-item__bottom">
-                <p class="cart-item__price"><strong>6 070</strong> рублей</p>
-                <div class="cart-item__qty">
-                  <button class="cart-item__qty-btn" type="button" data-action="minus">-</button>
-                  <span class="cart-item__qty-val">1</span>
-                  <button class="cart-item__qty-btn" type="button" data-action="plus">+</button>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
+        <div class="cart-items__list" id="cartList"></div>
       </section>
 
       <aside class="cart-summary" aria-label="Итого по заказу">
         <h1 class="cart-summary__title">Корзина</h1>
 
         <div class="cart-summary__box">
-          <p class="cart-summary__row">Товаров: <strong id="cartTotalCount">3</strong> шт</p>
-          <p class="cart-summary__row">Итого: <strong id="cartTotalPrice">22 470</strong> рублей</p>
+          <p class="cart-summary__row">Товаров: <strong id="cartTotalCount">0</strong> шт</p>
+          <p class="cart-summary__row">Итого: <strong id="cartTotalPrice">0</strong> рублей</p>
         </div>
 
         <button class="cart-summary__order-btn" type="button" id="checkoutBtn">

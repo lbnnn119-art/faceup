@@ -29,7 +29,7 @@
       </form>
 
       <div class="header__actions">
-        <a class="header__icon-link" href="#" aria-label="Корзина">
+        <a class="header__icon-link" href="cart.html" aria-label="Корзина">
           <img src="images/корзина.svg" alt="">
         </a>
 
@@ -40,6 +40,38 @@
       </div>
     </div>
   </header>
+
+<div class="catalog-dropdown" id="catalogDropdown" hidden>
+    <div class="container catalog-dropdown__inner">
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Бренды:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?brand=globe">• Globe</a></li>
+          <li><a href="catalog.html?brand=santa-cruz">• Santa Cruz</a></li>
+          <li><a href="catalog.html?brand=fallen">• Fallen</a></li>
+          <li><a href="catalog.html?brand=vans">• Vans</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Скейтбординг:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=completes">• Скейтборды в сборе</a></li>
+          <li><a href="catalog.html?category=decks">• Деки</a></li>
+          <li><a href="catalog.html?category=griptape">• Шкурки для скейта</a></li>
+          <li><a href="catalog.html?category=wheels">• Колёса для скейта</a></li>
+        </ul>
+      </div>
+
+      <div class="catalog-dropdown__col">
+        <h2 class="catalog-dropdown__title">Обувь:</h2>
+        <ul class="catalog-dropdown__list">
+          <li><a href="catalog.html?category=shoes">• Кеды</a></li>
+          <li><a href="catalog.html?category=slip-ons">• Слипоны</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
   <main>
     <div class="promo-bar">
@@ -68,10 +100,10 @@
     <section class="brands" aria-label="Бренды">
       <div class="container">
         <nav class="brands__list" aria-label="Навигация по брендам">
-          <a class="brands__item" href="catalog.html"><img src="images/brand/globe.svg" alt="Globe"></a>
-          <a class="brands__item" href="catalog.html"><img src="images/brand/santa.png" alt="Santa Cruz"></a>
-          <a class="brands__item brands__item--vans" href="catalog.html"><img src="images/brand/vans.svg" alt="Vans"></a>
-          <a class="brands__item" href="catalog.html"><img src="images/brand/fallen.png" alt="Fallen"></a>
+          <a class="brands__item" href="catalog.html?brand=globe"><img src="images/brand/globe.svg" alt="Globe"></a>
+          <a class="brands__item" href="catalog.html?brand=santa-cruz"><img src="images/brand/santa.png" alt="Santa Cruz"></a>
+          <a class="brands__item brands__item--vans" href="catalog.html?brand=vans"><img src="images/brand/vans.svg" alt="Vans"></a>
+          <a class="brands__item" href="catalog.html?brand=fallen"><img src="images/brand/fallen.png" alt="Fallen"></a>
         </nav>
       </div>
     </section>
@@ -131,7 +163,7 @@
     </div>
   </footer>
 
-<div class="auth-modal" id="authModal" hidden>
+  <div class="auth-modal" id="authModal" hidden>
     <div class="auth-modal__backdrop" id="authBackdrop"></div>
     <div class="auth-modal__box">
       <div class="auth-modal__inner">
@@ -162,64 +194,6 @@
       </div>
     </div>
   </div>
-
-  <script>
-    const authModal = document.getElementById("authModal");
-    const openAuthBtn = document.getElementById("openAuthBtn");
-    const authBackdrop = document.getElementById("authBackdrop");
-    const switchAuthMode = document.getElementById("switchAuthMode");
-    const authTitle = document.getElementById("authTitle");
-    const confirmGroup = document.getElementById("confirmGroup");
-    const authConfirm = document.getElementById("authConfirm");
-    const authForm = document.getElementById("authForm");
-    const loginLabel = document.getElementById("loginLabel");
-
-    let isRegister = false;
-
-    function setMode(registerMode) {
-      isRegister = registerMode;
-      authTitle.textContent = isRegister ? "Регистрация" : "Авторизация";
-      confirmGroup.hidden = !isRegister;
-      authConfirm.required = isRegister;
-      switchAuthMode.textContent = isRegister
-        ? "Есть аккаунт? тык сюда"
-        : "Ещё нет аккаунта? тык сюда";
-    }
-
-    openAuthBtn.addEventListener("click", () => {
-      if (localStorage.getItem("faceupAuth") === "1") {
-        window.location.href = "profile.html";
-        return;
-      }
-      setMode(false);
-      authModal.hidden = false;
-    });
-
-    authBackdrop.addEventListener("click", () => {
-      authModal.hidden = true;
-    });
-
-    switchAuthMode.addEventListener("click", () => {
-      setMode(!isRegister);
-    });
-
-    authForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const loginVal = document.getElementById("authLogin").value.trim();
-      const passVal = document.getElementById("authPassword").value;
-      if (isRegister && passVal !== authConfirm.value) {
-        alert("Пароли не совпадают");
-        return;
-      }
-      localStorage.setItem("faceupAuth", "1");
-      if (loginVal) localStorage.setItem("faceupLogin", loginVal);
-      window.location.href = "profile.html";
-    });
-
-    if (localStorage.getItem("faceupAuth") === "1") {
-      loginLabel.textContent = "кабинет";
-    }
-  </script>
 
   <script src="js/script.js"></script>
 </body>
