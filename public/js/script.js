@@ -801,7 +801,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (authSubmitBtn) {
             authSubmitBtn.textContent = register
-                ? "Зарегистрироваться"
+                ? "Войти"
                 : "Войти";
         }
 
