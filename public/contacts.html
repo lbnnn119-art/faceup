@@ -108,41 +108,6 @@
           </iframe>
         </div>
       </section>
-
-      <section class="feedback-section" aria-label="Обратная связь">
-        <h2 class="info-page__title">Обратная связь</h2>
-
-        <form class="feedback-form" id="feedbackForm" novalidate>
-          <div class="feedback-form__group">
-            <label class="feedback-form__label" for="feedbackName">Имя</label>
-            <input class="feedback-form__input" id="feedbackName" name="name" type="text" placeholder="Ваше имя">
-            <span class="form-error" aria-live="polite"></span>
-          </div>
-
-          <div class="feedback-form__group">
-            <label class="feedback-form__label" for="feedbackEmail">Email</label>
-            <input class="feedback-form__input" id="feedbackEmail" name="email" type="email" placeholder="example@mail.ru">
-            <span class="form-error" aria-live="polite"></span>
-          </div>
-
-          <div class="feedback-form__group">
-            <label class="feedback-form__label" for="feedbackMessage">Сообщение</label>
-            <textarea class="feedback-form__textarea" id="feedbackMessage" name="message" rows="4" placeholder="Напишите ваш вопрос..."></textarea>
-            <span class="form-error" aria-live="polite"></span>
-          </div>
-
-          <button class="feedback-form__submit" type="submit">Отправить</button>
-        </form>
-      </section>
-
-      <div class="success-modal" id="successModal" hidden role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
-        <div class="success-modal__backdrop" id="successBackdrop"></div>
-        <div class="success-modal__box">
-          <button class="success-modal__close" type="button" id="closeSuccessBtn" aria-label="Закрыть окно">×</button>
-          <h2 class="success-modal__title" id="successModalTitle">Сообщение отправлено</h2>
-          <p class="success-modal__text">Спасибо! Команда FACEUP свяжется с вами в ближайшее время.</p>
-        </div>
-      </div>
     </div>
   </main>
 
@@ -166,6 +131,6 @@
     </div>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

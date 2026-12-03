@@ -1,720 +1,1031 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const CART_KEY = "faceupCart";
 
-  const BRANDS = {
-    globe: {
-      name: "Globe",
-      logo: "images/brand/globe.svg",
-      desc: "Globe — австралийский бренд скейтбордов, обуви и одежды. Деки прессуют на прочном эпоксидном клее. Основан в Мельбурне тремя братьями в 1994 году. Начинали с местного рынка, сейчас торгуют более чем в 100 странах."
-    },
-    "santa-cruz": {
-      name: "Santa Cruz",
-      logo: "images/brand/santa.png",
-      desc: "Santa Cruz Skateboards, основанная в 1973 году, — одна из старейших скейт-компаний в мире. Благодаря культовой графике она подарила скейтбордингу киктейлы, улучшенные уретановые колёса и прецизионные подшипники."
-    },
-    vans: {
-      name: "Vans",
-      logo: "images/brand/vans.svg",
-      desc: "Vans основан в 1966 году на солнечных улицах Калифорнии, и с тех пор качественная обувь бренда стала любимым выбором для многих людей как в скейтбордическом сообществе, так и за его пределами."
-    },
-    fallen: {
-      name: "Fallen",
-      logo: "images/brand/fallen.png",
-      desc: "В Алабаме в 2004-м запустили Fallen. В 2008-м вышло первое видео Ride the Sky с профайлами команды. До апреля 2016 года компания работала по принципу «от райдеров для райдеров», затем объявили о закрытии. В 2018-м Town Connection купила бренд и перезапустила его."
-    }
-  };
+    const API = "/api";
 
-  const PRODUCTS = [
-    {
-      id: "globe-grip-death",
-      brand: "globe",
-      category: "griptape",
-      title: "Шкурка для скейта 11' Globe Death Mob",
-      price: 700,
-      image: "images/products/globe-grip-death.png"
-    },
-    {
-      id: "globe-wheels-pink",
-      brand: "globe",
-      category: "wheels",
-      title: "Колеса для скейта Globe Drifter Wheel 70 Pink",
-      price: 4000,
-      image: "images/products/globe-wheels-pink.png"
-    },
-    {
-      id: "globe-complete-insignia",
-      brand: "globe",
-      category: "completes",
-      title: "Скейт в сборе 7.75' G1 Insignia (Maple/Thornbush) Globe",
-      price: 9000,
-      image: "images/products/globe-complete-insignia.png"
-    },
-    {
-      id: "globe-wheels-blue",
-      brand: "globe",
-      category: "wheels",
-      title: "Колеса для скейта Globe Drifter Wheel 70 Blue",
-      price: 4000,
-      image: "images/products/globe-wheels-blue.png"
-    },
-    {
-      id: "globe-complete-redline",
-      brand: "globe",
-      category: "completes",
-      title: "Скейт в сборе 8' G1 Full On Redline Globe",
-      price: 8000,
-      image: "images/products/globe-complete-redline.png"
-    },
-    {
-      id: "globe-grip-assort",
-      brand: "globe",
-      category: "griptape",
-      title: "Шкурка для скейта Globe Grip N' Stick Assort",
-      price: 400,
-      image: "images/products/globe-grip-assort.png"
-    },
-    {
-      id: "sc-deck-screaming",
-      brand: "santa-cruz",
-      category: "decks",
-      title: "Дека для скейта 8’ Screaming Hand Santa Cruz",
-      price: 6500,
-      image: "images/products/deck-santa.png"
-    },
-    {
-      id: "sc-complete-spotlight",
-      brand: "santa-cruz",
-      category: "completes",
-      title: "Скейт в сборе 7.75in Mini Spotlight Dot Santa Cruz",
-      price: 10700,
-      image: "images/products/sc-complete-spotlight.png"
-    },
-    {
-      id: "sc-wheels-slime",
-      brand: "santa-cruz",
-      category: "wheels",
-      title: "Колеса для скейта Santa Cruz Slime Balls Mega Balls Metallic Green 80/78A",
-      price: 4800,
-      image: "images/products/sc-wheels-slime.png"
-    },
-    {
-      id: "sc-wheels-eggs",
-      brand: "santa-cruz",
-      category: "wheels",
-      title: "Колеса для скейта Santa Cruz Slime Balls Og Eggs Mini Chubbies Gitd 45/99A",
-      price: 4500,
-      image: "images/products/sc-wheels-eggs.png"
-    },
-    {
-      id: "sc-grip-slasher",
-      brand: "santa-cruz",
-      category: "griptape",
-      title: "Шкурка для скейта 11in Santa Cruz Slasher Mob",
-      price: 1500,
-      image: "images/products/sc-grip-slasher.png"
-    },
-    {
-      id: "sc-deck-payoff",
-      brand: "santa-cruz",
-      category: "decks",
-      title: "Дека для скейта 8.5’ Pay Off Strip Santa Cruz Birch",
-      price: 6000,
-      image: "images/products/sc-deck-payoff.png"
-    },
-    {
-      id: "vans-slipon-navy",
-      brand: "vans",
-      category: "slip-ons",
-      title: "Слипоны Vans Ua Classic Slip-On Navy Blue/White. Размер 7",
-      price: 6070,
-      image: "images/products/shoes-vans.png"
-    },
-    {
-      id: "vans-sk8hi-nami",
-      brand: "vans",
-      category: "shoes",
-      title: "Кеды Vans Skate Sk8-Hi One Piece Wanted Nami Orange. Размер 7",
-      price: 7090,
-      image: "images/products/vans-sk8hi-nami.png"
-    },
-    {
-      id: "vans-slipon-flame",
-      brand: "vans",
-      category: "slip-ons",
-      title: "Слипоны Vans Classic Slip-On (Flame) Black/White. Размер 7",
-      price: 4500,
-      image: "images/products/vans-slipon-flame.png"
-    },
-    {
-      id: "vans-oldskool-red",
-      brand: "vans",
-      category: "shoes",
-      title: "Кеды Vans Skate Old Skool Red/Gum. Размер 7",
-      price: 6850,
-      image: "images/products/vans-oldskool-red.png"
-    },
-    {
-      id: "vans-slipon-checker",
-      brand: "vans",
-      category: "slip-ons",
-      title: "Слипоны Vans Skate Slip-On Checkerboard Black/Off White. Размер 7",
-      price: 7090,
-      image: "images/products/vans-slipon-checker.png"
-    },
-    {
-      id: "vans-halfcab-black",
-      brand: "vans",
-      category: "shoes",
-      title: "Кеды Vans Skate Half Cab Black/White. Размер 7",
-      price: 8090,
-      image: "images/products/vans-halfcab-black.png"
-    },
-    {
-      id: "fallen-patriot-red",
-      brand: "fallen",
-      category: "shoes",
-      title: "Кеды Fallen Patriot X Blood Wizard - Blood Red/Black/Dark Gum",
-      price: 9900,
-      image: "images/products/shoes-fallen.png"
-    },
-    {
-      id: "fallen-patriot-heroin",
-      brand: "fallen",
-      category: "shoes",
-      title: "Кеды fallen patriot vulc x her*in skateboards (dalton dern c.w.)",
-      price: 7200,
-      image: "images/products/fallen-patriot-heroin.png"
-    },
-    {
-      id: "fallen-tremont-mid",
-      brand: "fallen",
-      category: "shoes",
-      title: "Кеды Fallen Tremont Mid Cupsole - White/Red",
-      price: 4500,
-      image: "images/products/fallen-tremont-mid.png"
-    },
-    {
-      id: "fallen-heritage-stone",
-      brand: "fallen",
-      category: "shoes",
-      title: "Кеды Fallen Heritage - Stone/Black/Gum",
-      price: 9900,
-      image: "images/products/fallen-heritage-stone.png"
-    },
-    {
-      id: "fallen-bomber-black",
-      brand: "fallen",
-      category: "shoes",
-      title: "Кеды Fallen Bomber Black/White",
-      price: 7800,
-      image: "images/products/fallen-bomber-black.png"
-    },
-    {
-      id: "fallen-heritage-checkers",
-      brand: "fallen",
-      category: "shoes",
-      title: "Кеды Fallen Heritage White/Black/Checkers",
-      price: 5000,
-      image: "images/products/fallen-heritage-checkers.png"
-    }
-  ];
+    const $ = (selector, root = document) =>
+        root.querySelector(selector);
 
-  if (localStorage.getItem(CART_KEY) === null) {
-    localStorage.setItem(CART_KEY, JSON.stringify([]));
-  }
+    const money = value =>
+        Number(value || 0).toLocaleString("ru-RU");
 
-  function getCart() {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(CART_KEY));
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function saveCart(items) {
-    localStorage.setItem(CART_KEY, JSON.stringify(items));
-  }
-
-  function addToCart(product) {
-    const cart = getCart();
-    const existing = cart.find((item) => item.id === product.id);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      cart.push({
-        id: product.id,
-        title: product.title,
-        price: Number(product.price) || 0,
-        image: product.image,
-        qty: 1
-      });
-    }
-    saveCart(cart);
-  }
-
-  let toastTimer = null;
-  function showCartToast(productTitle) {
-    let toast = document.getElementById("cartToast");
-    if (!toast) {
-      toast = document.createElement("div");
-      toast.id = "cartToast";
-      toast.className = "cart-toast";
-      toast.setAttribute("role", "status");
-      toast.setAttribute("aria-live", "polite");
-      toast.innerHTML = `
-        <div class="cart-toast__body">
-          <span class="cart-toast__title">Товар добавлен в корзину</span>
-          <span class="cart-toast__item" id="cartToastItem"></span>
-        </div>
-        <a class="cart-toast__link" href="cart.html">В корзину</a>
-      `;
-      document.body.appendChild(toast);
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
     }
 
-    toast.querySelector("#cartToastItem").textContent = productTitle;
-    toast.classList.remove("is-visible");
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        toast.classList.add("is-visible");
-      });
-    });
+    async function request(url, options = {}) {
 
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove("is-visible");
-    }, 3000);
-  }
+        const response = await fetch(API + url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                ...(options.body
+                    ? { "Content-Type": "application/json" }
+                    : {}),
+                ...options.headers
+            }
+        });
 
-  const catalogNav = document.querySelector(".header__nav");
-  const catalogMenuToggle = document.getElementById("catalogMenuToggle") || document.querySelector(".header__catalog");
-  const catalogDropdown = document.getElementById("catalogDropdown");
-  let closeDropdownTimer = null;
+        const data = await response.json();
 
-  function openDropdown() {
-    clearTimeout(closeDropdownTimer);
-    if (catalogDropdown) catalogDropdown.hidden = false;
-  }
+        if (!response.ok) {
+            const error = new Error(
+                data.message || "Ошибка выполнения запроса."
+            );
 
-  function scheduleCloseDropdown() {
-    clearTimeout(closeDropdownTimer);
-    closeDropdownTimer = setTimeout(() => {
-      if (catalogDropdown) catalogDropdown.hidden = true;
-    }, 150);
-  }
-
-  if (catalogNav && catalogDropdown) {
-    [catalogNav, catalogDropdown].forEach((el) => {
-      el.addEventListener("mouseenter", () => {
-        if (window.innerWidth > 640) openDropdown();
-      });
-      el.addEventListener("mouseleave", () => {
-        if (window.innerWidth > 640) scheduleCloseDropdown();
-      });
-    });
-
-    if (catalogMenuToggle) {
-      catalogMenuToggle.addEventListener("click", (e) => {
-        if (window.innerWidth <= 640) {
-          e.preventDefault();
-          catalogDropdown.hidden = !catalogDropdown.hidden;
+            error.status = response.status;
+            throw error;
         }
-      });
-    }
-  }
 
-  const headerSearchForm = document.getElementById("headerSearchForm") || document.querySelector(".header__search");
-  const headerSearchInput = document.getElementById("headerSearchInput") || document.querySelector(".header__search-input");
-  const productsGrid = document.getElementById("productsGrid");
-  const brandFilter = document.getElementById("brandFilter");
-  const categoryFilter = document.getElementById("categoryFilter");
-  const brandBanner = document.querySelector(".brand-banner");
-  const brandLogo = document.getElementById("brandLogo");
-  const brandDescription = document.getElementById("brandDescription");
-
-  function updateUrlParam(key, value) {
-    const url = new URL(window.location.href);
-    if (!value || value === "all") {
-      url.searchParams.delete(key);
-    } else {
-      url.searchParams.set(key, value);
-    }
-    window.history.replaceState({}, "", url);
-  }
-
-  function syncBrandBanner(selectedBrand, hasSearchQuery) {
-    if (!brandBanner) return;
-    const showBanner = Boolean(
-      selectedBrand &&
-      selectedBrand !== "all" &&
-      BRANDS[selectedBrand] &&
-      !hasSearchQuery
-    );
-
-    brandBanner.hidden = !showBanner;
-    if (showBanner && brandLogo && brandDescription) {
-      const info = BRANDS[selectedBrand];
-      brandLogo.src = info.logo;
-      brandLogo.alt = info.name;
-      brandDescription.textContent = info.desc;
-    }
-  }
-
-  function renderCatalog() {
-    if (!productsGrid) return;
-
-    const params = new URLSearchParams(window.location.search);
-    const brandParam = params.get("brand");
-    const categoryParam = params.get("category");
-    const searchParam = (params.get("search") || "").trim();
-
-    if (brandFilter && !brandFilter.dataset.initialized) {
-      brandFilter.value = brandParam && BRANDS[brandParam] ? brandParam : "all";
-      brandFilter.dataset.initialized = "1";
+        return data;
     }
 
-    if (categoryFilter && !categoryFilter.dataset.initialized) {
-      categoryFilter.value = categoryParam || "all";
-      categoryFilter.dataset.initialized = "1";
+    function showError(error) {
+        alert(error.message || "Произошла ошибка.");
+    }
+    const productImages = {
+        1: "globe-grip-death.png",
+        2: "globe-wheels-pink.png",
+        3: "globe-complete-insignia.png",
+        4: "globe-wheels-blue.png",
+        5: "globe-complete-redline.png",
+        6: "globe-grip-assort.png",
+        7: "deck-santa.png",
+        8: "sc-complete-spotlight.png",
+        9: "sc-wheels-slime.png",
+        10: "sc-wheels-eggs.png",
+        11: "sc-grip-slasher.png",
+        12: "sc-deck-payoff.png",
+        13: "shoes-vans.png",
+        14: "vans-sk8hi-nami.png",
+        15: "vans-slipon-flame.png",
+        16: "vans-oldskool-red.png",
+        17: "vans-slipon-checker.png",
+        18: "vans-halfcab-black.png",
+        19: "shoes-fallen.png",
+        20: "fallen-patriot-heroin.png",
+        21: "fallen-tremont-mid.png",
+        22: "fallen-heritage-stone.png",
+        23: "fallen-bomber-black.png",
+        24: "fallen-heritage-checkers.png"
+    };
+
+    function getProductImage(productId) {
+
+        const filename = productImages[productId];
+
+        return filename
+            ? "images/products/" + filename
+            : "";
     }
 
-    if (headerSearchInput && searchParam && !headerSearchInput.dataset.initialized) {
-      headerSearchInput.value = searchParam;
-      headerSearchInput.dataset.initialized = "1";
+    const BRANDS = {
+
+        globe: {
+            name: "Globe",
+            logo: "images/brand/globe.svg",
+            desc: "Globe — австралийский бренд скейтбордов, обуви и одежды. Деки прессуют на прочном эпоксидном клее. Основан в Мельбурне тремя братьями в 1994 году. Начинали с местного рынка, сейчас торгуют более чем в 100 странах."
+        },
+
+        "santa-cruz": {
+            name: "Santa Cruz",
+            logo: "images/brand/santa.png",
+            desc: "Santa Cruz Skateboards, основанная в 1973 году, — одна из старейших скейт-компаний в мире. Благодаря культовой графике она подарила скейтбордингу киктейлы, улучшенные уретановые колёса и прецизионные подшипники."
+        },
+
+        vans: {
+            name: "Vans",
+            logo: "images/brand/vans.svg",
+            desc: "Vans основан в 1966 году на солнечных улицах Калифорнии, и с тех пор качественная обувь бренда стала любимым выбором для многих людей как в скейтбордическом сообществе, так и за его пределами."
+        },
+
+        fallen: {
+            name: "Fallen",
+            logo: "images/brand/fallen.png",
+            desc: "В Алабаме в 2004-м запустили Fallen. В 2008-м вышло первое видео Ride the Sky с профайлами команды. До апреля 2016 года компания работала по принципу «от райдеров для райдеров», затем объявили о закрытии. В 2018-м Town Connection купила бренд и перезапустила его."
+        }
+    };
+
+    let currentUser = null;
+
+    async function loadUser() {
+
+        try {
+
+            const data = await request("/me");
+
+            currentUser = data.user;
+
+            const loginLabel = $("#loginLabel");
+
+            if (loginLabel) {
+                loginLabel.textContent = currentUser
+                    ? "кабинет"
+                    : "log in";
+            }
+
+            return currentUser;
+
+        } catch (error) {
+
+            console.error(error);
+            return null;
+        }
     }
 
-    const activeBrand = brandFilter ? brandFilter.value : (brandParam || "all");
-    const activeCategory = categoryFilter ? categoryFilter.value : (categoryParam || "all");
-    const activeSearch = headerSearchInput
-      ? headerSearchInput.value.trim().toLowerCase()
-      : searchParam.toLowerCase();
+    const catalogNav = $(".header__nav");
+    const catalogDropdown = $("#catalogDropdown");
 
-    syncBrandBanner(activeBrand, Boolean(activeSearch));
+    const catalogToggle =
+        $("#catalogMenuToggle") || $(".header__catalog");
 
-    const filtered = PRODUCTS.filter((item) => {
-      const matchBrand = activeBrand === "all" || item.brand === activeBrand;
-      const matchCategory = activeCategory === "all" || item.category === activeCategory;
-      const matchSearch = !activeSearch || item.title.toLowerCase().includes(activeSearch);
-      return matchBrand && matchCategory && matchSearch;
-    });
+    let dropdownTimer;
 
-    if (filtered.length === 0) {
-      productsGrid.innerHTML = '<p class="cart-items__empty">По выбранным параметрам товары не найдены.</p>';
-      return;
+    function openDropdown() {
+        clearTimeout(dropdownTimer);
+
+        if (catalogDropdown) {
+            catalogDropdown.hidden = false;
+        }
     }
 
-    productsGrid.innerHTML = filtered
-      .map(
-        (item) => `
-          <article class="product-card" data-id="${item.id}">
-            <div class="product-card__frame">
-              <div class="product-card__img-box">
-                <img src="${item.image}" alt="${item.title}">
-              </div>
-            </div>
-            <h2 class="product-card__title">${item.title}</h2>
-            <p class="product-card__price">${item.price.toLocaleString("ru-RU")} рублей</p>
-            <button class="product-card__btn" type="button" data-add-id="${item.id}">Добавить в корзину</button>
-          </article>
-        `
-      )
-      .join("");
-  }
+    function closeDropdown() {
 
-  if (headerSearchForm && headerSearchInput) {
-    headerSearchForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const query = headerSearchInput.value.trim();
-      if (productsGrid) {
-        updateUrlParam("search", query);
-        renderCatalog();
-      } else {
-        const targetUrl = new URL("catalog.html", window.location.href);
-        if (query) targetUrl.searchParams.set("search", query);
-        window.location.href = targetUrl.toString();
-      }
-    });
+        dropdownTimer = setTimeout(() => {
+
+            if (catalogDropdown) {
+                catalogDropdown.hidden = true;
+            }
+
+        }, 150);
+    }
+
+    if (catalogNav && catalogDropdown) {
+
+        [catalogNav, catalogDropdown].forEach(element => {
+
+            element.addEventListener("mouseenter", () => {
+
+                if (window.innerWidth > 640) {
+                    openDropdown();
+                }
+            });
+
+            element.addEventListener("mouseleave", () => {
+
+                if (window.innerWidth > 640) {
+                    closeDropdown();
+                }
+            });
+        });
+
+        if (catalogToggle) {
+
+            catalogToggle.addEventListener("click", event => {
+
+                if (window.innerWidth <= 640) {
+
+                    event.preventDefault();
+
+                    catalogDropdown.hidden =
+                        !catalogDropdown.hidden;
+                }
+            });
+        }
+    }
+
+    // ==========================================
+    // УВЕДОМЛЕНИЕ О ДОБАВЛЕНИИ В КОРЗИНУ
+    // ==========================================
+
+    function showToast(title) {
+
+        let toast = $("#cartToast");
+
+        if (!toast) {
+
+            toast = document.createElement("div");
+
+            toast.id = "cartToast";
+            toast.className = "cart-toast";
+
+            toast.setAttribute("role", "status");
+            toast.setAttribute("aria-live", "polite");
+
+            toast.innerHTML = `
+                <div class="cart-toast__body">
+                    <span class="cart-toast__title">
+                        Товар добавлен в корзину
+                    </span>
+
+                    <span class="cart-toast__item"
+                          id="cartToastItem"></span>
+                </div>
+
+                <a class="cart-toast__link" href="cart.html">
+                    В корзину
+                </a>
+            `;
+
+            document.body.appendChild(toast);
+        }
+
+        $("#cartToastItem").textContent = title;
+
+        toast.classList.remove("is-visible");
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                toast.classList.add("is-visible");
+            });
+        });
+
+        clearTimeout(showToast.timer);
+
+        showToast.timer = setTimeout(() => {
+            toast.classList.remove("is-visible");
+        }, 3000);
+    }
+
+    // ==========================================
+    // ПОИСК
+    // ==========================================
+
+    const searchForm =
+        $("#headerSearchForm") || $(".header__search");
+
+    const searchInput =
+        $("#headerSearchInput") || $(".header__search-input");
+
+    const productsGrid = $("#productsGrid");
+
+    function updateUrl(key, value) {
+
+        const url = new URL(location.href);
+
+        if (!value || value === "all") {
+            url.searchParams.delete(key);
+        } else {
+            url.searchParams.set(key, value);
+        }
+
+        history.replaceState({}, "", url);
+    }
+
+    if (searchForm && searchInput) {
+
+        searchForm.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const search = searchInput.value.trim();
+
+            if (productsGrid) {
+
+                renderCatalog();
+
+            } else {
+
+                const url = new URL(
+                    "catalog.html",
+                    location.href
+                );
+
+                if (search) {
+                    url.searchParams.set("search", search);
+                }
+
+                location.href = url.toString();
+            }
+        });
+    }
+
+    const brandFilter = $("#brandFilter");
+    const categoryFilter = $("#categoryFilter");
+
+    const brandBanner = $(".brand-banner");
+    const brandLogo = $("#brandLogo");
+    const brandDescription = $("#brandDescription");
+
+    async function renderCatalog() {
+
+        if (!productsGrid) return;
+
+        const params = new URLSearchParams(location.search);
+
+        if (brandFilter && !brandFilter.dataset.initialized) {
+
+            brandFilter.value =
+                params.get("brand") || "all";
+
+            brandFilter.dataset.initialized = "1";
+        }
+
+        if (categoryFilter && !categoryFilter.dataset.initialized) {
+
+            categoryFilter.value =
+                params.get("category") || "all";
+
+            categoryFilter.dataset.initialized = "1";
+        }
+
+        if (searchInput && !searchInput.dataset.initialized) {
+
+            searchInput.value =
+                params.get("search") || "";
+
+            searchInput.dataset.initialized = "1";
+        }
+
+        const brand = brandFilter
+            ? brandFilter.value
+            : params.get("brand") || "all";
+
+        const category = categoryFilter
+            ? categoryFilter.value
+            : params.get("category") || "all";
+
+        const search = searchInput
+            ? searchInput.value.trim()
+            : params.get("search") || "";
+
+        updateUrl("brand", brand);
+        updateUrl("category", category);
+        updateUrl("search", search);
+
+        const brandInfo = BRANDS[brand];
+
+        if (brandBanner) {
+
+            const showBanner =
+                Boolean(brandInfo && !search);
+
+            brandBanner.hidden = !showBanner;
+
+            if (showBanner && brandLogo && brandDescription) {
+
+                brandLogo.src = brandInfo.logo;
+                brandLogo.alt = brandInfo.name;
+
+                brandDescription.textContent =
+                    brandInfo.desc;
+            }
+        }
+
+        productsGrid.setAttribute("aria-busy", "true");
+
+        try {
+
+            const query = new URLSearchParams({
+                brand,
+                category,
+                search
+            });
+
+            const products = await request(
+                "/products?" + query.toString()
+            );
+
+            if (!products.length) {
+
+                productsGrid.innerHTML = `
+                    <p class="cart-items__empty">
+                        По выбранным параметрам товары не найдены.
+                    </p>
+                `;
+
+                return;
+            }
+
+            productsGrid.innerHTML = products.map(product => {
+
+                const image = getProductImage(product.id);
+
+                return `
+                    <article class="product-card"
+                             data-id="${product.id}">
+
+                        <div class="product-card__frame">
+
+                            <div class="product-card__img-box">
+
+                                <img
+                                    src="${escapeHTML(image)}"
+                                    alt="${escapeHTML(product.title)}"
+                                    loading="lazy"
+                                >
+
+                            </div>
+                        </div>
+
+                        <h2 class="product-card__title">
+                            ${escapeHTML(product.title)}
+                        </h2>
+
+                        <p class="product-card__price">
+                            ${money(product.price)} рублей
+                        </p>
+
+                        <button
+                            class="product-card__btn"
+                            type="button"
+                            data-add-id="${product.id}"
+                        >
+                            Добавить в корзину
+                        </button>
+
+                    </article>
+                `;
+
+            }).join("");
+
+        } catch (error) {
+
+            productsGrid.innerHTML = `
+                <p class="cart-items__empty">
+                    ${escapeHTML(error.message)}
+                </p>
+            `;
+
+        } finally {
+
+            productsGrid.removeAttribute("aria-busy");
+        }
+    }
+
+    let searchTimer;
+
+    if (searchInput && productsGrid) {
+
+        searchInput.addEventListener("input", () => {
+
+            clearTimeout(searchTimer);
+
+            searchTimer = setTimeout(() => {
+                renderCatalog();
+            }, 300);
+        });
+    }
 
     if (productsGrid) {
-      headerSearchInput.addEventListener("input", () => {
-        updateUrlParam("search", headerSearchInput.value.trim());
+
         renderCatalog();
-      });
-    }
-  }
 
-  if (productsGrid) {
-    renderCatalog();
-
-    if (brandFilter) {
-      brandFilter.addEventListener("change", () => {
-        updateUrlParam("brand", brandFilter.value);
-        renderCatalog();
-      });
-    }
-
-    if (categoryFilter) {
-      categoryFilter.addEventListener("change", () => {
-        updateUrlParam("category", categoryFilter.value);
-        renderCatalog();
-      });
-    }
-
-    productsGrid.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-add-id]");
-      if (!btn) return;
-      const product = PRODUCTS.find((p) => p.id === btn.dataset.addId);
-      if (!product) return;
-
-      addToCart(product);
-      showCartToast(product.title);
-    });
-  }
-
-  const cartList = document.getElementById("cartList");
-  const clearCartBtn = document.getElementById("clearCartBtn");
-  const cartTotalCount = document.getElementById("cartTotalCount");
-  const cartTotalPrice = document.getElementById("cartTotalPrice");
-  const checkoutBtn = document.getElementById("checkoutBtn");
-
-  function renderCart() {
-    if (!cartList || !cartTotalCount || !cartTotalPrice) return;
-    const cart = getCart();
-
-    const totals = cart.reduce(
-      (acc, item) => {
-        const qty = Number(item.qty) || 0;
-        const price = Number(item.price) || 0;
-        acc.count += qty;
-        acc.sum += price * qty;
-        return acc;
-      },
-      { count: 0, sum: 0 }
-    );
-
-    cartTotalCount.textContent = totals.count;
-    cartTotalPrice.textContent = totals.sum.toLocaleString("ru-RU");
-
-    if (cart.length === 0) {
-      cartList.innerHTML = '<p class="cart-items__empty">Корзина пуста</p>';
-      return;
-    }
-
-    cartList.innerHTML = cart
-      .map(
-        (item) => `
-          <article class="cart-item" data-id="${item.id}">
-            <div class="cart-item__img-wrap">
-              <img src="${item.image}" alt="${item.title}">
-            </div>
-            <div class="cart-item__info">
-              <h2 class="cart-item__title">${item.title}</h2>
-              <div class="cart-item__bottom">
-                <p class="cart-item__price"><strong>${Number(item.price).toLocaleString("ru-RU")}</strong> рублей</p>
-                <div class="cart-item__qty">
-                  <button class="cart-item__qty-btn" type="button" data-action="minus">-</button>
-                  <span class="cart-item__qty-val">${item.qty}</span>
-                  <button class="cart-item__qty-btn" type="button" data-action="plus">+</button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `
-      )
-      .join("");
-  }
-
-  if (cartList) {
-    renderCart();
-
-    cartList.addEventListener("click", (e) => {
-      const btn = e.target.closest(".cart-item__qty-btn");
-      if (!btn) return;
-
-      const card = btn.closest(".cart-item");
-      const id = card && card.dataset.id;
-      let cart = getCart();
-      const target = cart.find((item) => item.id === id);
-      if (!target) return;
-
-      if (btn.dataset.action === "plus") {
-        target.qty += 1;
-      } else if (btn.dataset.action === "minus") {
-        if (target.qty > 1) {
-          target.qty -= 1;
-        } else {
-          cart = cart.filter((item) => item.id !== id);
+        if (brandFilter) {
+            brandFilter.addEventListener(
+                "change",
+                renderCatalog
+            );
         }
-      }
 
-      saveCart(cart);
-      renderCart();
-    });
-  }
-
-  if (clearCartBtn && cartList) {
-    clearCartBtn.addEventListener("click", () => {
-      saveCart([]);
-      renderCart();
-    });
-  }
-
-  if (checkoutBtn) {
-    checkoutBtn.addEventListener("click", () => {
-      if (getCart().length === 0) {
-        alert("Корзина пуста — добавьте товары перед оформлением заказа.");
-        return;
-      }
-      alert("Заказ оформлен!");
-      saveCart([]);
-      renderCart();
-    });
-  }
-
-  const authModal = document.getElementById("authModal");
-  const openAuthBtn = document.getElementById("openAuthBtn");
-  const authBackdrop = document.getElementById("authBackdrop");
-  const switchAuthMode = document.getElementById("switchAuthMode");
-  const authTitle = document.getElementById("authTitle");
-  const confirmGroup = document.getElementById("confirmGroup");
-  const authConfirm = document.getElementById("authConfirm");
-  const authForm = document.getElementById("authForm");
-  const loginLabel = document.getElementById("loginLabel");
-
-  let isRegister = false;
-
-  function setMode(registerMode) {
-    isRegister = registerMode;
-    authTitle.textContent = isRegister ? "Регистрация" : "Авторизация";
-    confirmGroup.hidden = !isRegister;
-    authConfirm.required = isRegister;
-    switchAuthMode.textContent = isRegister
-      ? "Есть аккаунт? тык сюда"
-      : "Ещё нет аккаунта? тык сюда";
-  }
-
-  if (openAuthBtn && authModal) {
-    openAuthBtn.addEventListener("click", () => {
-      if (localStorage.getItem("faceupAuth") === "1") {
-        window.location.href = "profile.html";
-        return;
-      }
-      setMode(false);
-      authModal.hidden = false;
-    });
-  }
-
-  if (authBackdrop && authModal) {
-    authBackdrop.addEventListener("click", () => {
-      authModal.hidden = true;
-    });
-  }
-
-  if (switchAuthMode) {
-    switchAuthMode.addEventListener("click", () => setMode(!isRegister));
-  }
-
-  if (authForm) {
-    authForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const loginVal = document.getElementById("authLogin").value.trim();
-      const passVal = document.getElementById("authPassword").value;
-
-      if (isRegister && passVal !== authConfirm.value) {
-        alert("Пароли не совпадают");
-        return;
-      }
-
-      localStorage.setItem("faceupAuth", "1");
-      if (loginVal) localStorage.setItem("faceupLogin", loginVal);
-      window.location.href = "profile.html";
-    });
-  }
-
-  if (loginLabel && localStorage.getItem("faceupAuth") === "1") {
-    loginLabel.textContent = "кабинет";
-  }
-
-  const profileForm = document.getElementById("profileForm");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const deleteProfileBtn = document.getElementById("deleteProfileBtn");
-
-  if (profileForm) {
-    profileForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      alert("Данные профиля сохранены");
-    });
-  }
-
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
-      localStorage.removeItem("faceupAuth");
-      window.location.href = "index.html";
-    });
-  }
-
-  if (deleteProfileBtn) {
-    deleteProfileBtn.addEventListener("click", () => {
-      if (confirm("Удалить профиль?")) {
-        localStorage.removeItem("faceupAuth");
-        localStorage.removeItem("faceupLogin");
-        window.location.href = "index.html";
-      }
-    });
-  }
-
-  const feedbackForm = document.getElementById("feedbackForm");
-  const successModal = document.getElementById("successModal");
-  const closeSuccessBtn = document.getElementById("closeSuccessBtn");
-  const successBackdrop = document.getElementById("successBackdrop");
-
-  if (feedbackForm) {
-    feedbackForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById("feedbackName");
-      const emailInput = document.getElementById("feedbackEmail");
-      const msgInput = document.getElementById("feedbackMessage");
-      let valid = true;
-
-      [nameInput, emailInput, msgInput].forEach((field) => {
-        const errEl = field.parentElement.querySelector(".form-error");
-        field.classList.remove("is-invalid");
-        if (errEl) errEl.textContent = "";
-
-        if (!field.value.trim()) {
-          field.classList.add("is-invalid");
-          if (errEl) errEl.textContent = "Обязательное поле";
-          valid = false;
+        if (categoryFilter) {
+            categoryFilter.addEventListener(
+                "change",
+                renderCatalog
+            );
         }
-      });
+        productsGrid.addEventListener("click", async event => {
 
-      if (emailInput && emailInput.value.trim() && !emailInput.value.includes("@")) {
-        const errEl = emailInput.parentElement.querySelector(".form-error");
-        emailInput.classList.add("is-invalid");
-        if (errEl) errEl.textContent = "Введите корректный email";
-        valid = false;
-      }
+            const button = event.target.closest("[data-add-id]");
 
-      if (valid) {
-        feedbackForm.reset();
-        if (successModal) {
-          successModal.hidden = false;
-        } else {
-          alert("Сообщение отправлено!");
+            if (!button) return;
+
+            button.disabled = true;
+
+            try {
+
+                await request("/cart", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        productId: Number(button.dataset.addId)
+                    })
+                });
+
+                const title = $(
+                    ".product-card__title",
+                    button.closest(".product-card")
+                ).textContent;
+
+                showToast(title);
+
+            } catch (error) {
+
+                if (error.status === 401) {
+
+                    alert(
+                        "Для добавления товара необходимо войти в аккаунт."
+                    );
+
+                    location.href = "index.html?auth=1";
+
+                } else {
+
+                    showError(error);
+                }
+
+            } finally {
+
+                button.disabled = false;
+            }
+        });
+    }
+
+    const cartList = $("#cartList");
+    const clearCartBtn = $("#clearCartBtn");
+
+    const cartTotalCount = $("#cartTotalCount");
+    const cartTotalPrice = $("#cartTotalPrice");
+
+    const checkoutBtn = $("#checkoutBtn");
+
+    async function renderCart() {
+
+        if (!cartList) return;
+
+        try {
+
+            const cart = await request("/cart");
+
+            cartTotalCount.textContent = cart.count;
+            cartTotalPrice.textContent = money(cart.total);
+
+            if (!cart.items.length) {
+
+                cartList.innerHTML = `
+                    <p class="cart-items__empty">
+                        Корзина пуста
+                    </p>
+                `;
+
+                return;
+            }
+
+            cartList.innerHTML = cart.items.map(item => {
+
+                const image = getProductImage(item.productId);
+
+                return `
+                    <article class="cart-item"
+                             data-id="${item.productId}">
+
+                        <div class="cart-item__img-wrap">
+
+                            <img
+                                src="${escapeHTML(image)}"
+                                alt="${escapeHTML(item.title)}"
+                                loading="lazy"
+                            >
+
+                        </div>
+
+                        <div class="cart-item__info">
+
+                            <h2 class="cart-item__title">
+                                ${escapeHTML(item.title)}
+                            </h2>
+
+                            <div class="cart-item__bottom">
+
+                                <p class="cart-item__price">
+                                    <strong>${money(item.price)}</strong>
+                                    рублей
+                                </p>
+
+                                <div class="cart-item__qty">
+
+                                    <button
+                                        class="cart-item__qty-btn"
+                                        type="button"
+                                        data-action="minus"
+                                        aria-label="Уменьшить количество"
+                                    >-</button>
+
+                                    <span class="cart-item__qty-val">
+                                        ${item.qty}
+                                    </span>
+
+                                    <button
+                                        class="cart-item__qty-btn"
+                                        type="button"
+                                        data-action="plus"
+                                        aria-label="Увеличить количество"
+                                    >+</button>
+
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+
+            }).join("");
+
+        } catch (error) {
+
+            if (error.status === 401) {
+
+                cartList.innerHTML = `
+                    <p class="cart-items__empty">
+                        Для просмотра корзины необходимо
+                        <a href="index.html?auth=1">войти в аккаунт</a>.
+                    </p>
+                `;
+
+                cartTotalCount.textContent = "0";
+                cartTotalPrice.textContent = "0";
+
+            } else {
+
+                showError(error);
+            }
         }
-      }
-    });
-  }
+    }
 
-  if (closeSuccessBtn && successModal) {
-    closeSuccessBtn.addEventListener("click", () => {
-      successModal.hidden = true;
-    });
-  }
+    if (cartList) {
 
-  if (successBackdrop && successModal) {
-    successBackdrop.addEventListener("click", () => {
-      successModal.hidden = true;
+        renderCart();
+
+        cartList.addEventListener("click", async event => {
+
+            const button = event.target.closest(
+                ".cart-item__qty-btn"
+            );
+
+            if (!button) return;
+
+            const card = button.closest(".cart-item");
+
+            const productId = Number(card.dataset.id);
+
+            const currentQty = Number(
+                $(".cart-item__qty-val", card).textContent
+            );
+
+            const quantity =
+                button.dataset.action === "plus"
+                    ? currentQty + 1
+                    : currentQty - 1;
+
+            button.disabled = true;
+
+            try {
+
+                await request(`/cart/${productId}`, {
+                    method: "PATCH",
+                    body: JSON.stringify({
+                        quantity: Math.max(0, quantity)
+                    })
+                });
+
+                await renderCart();
+
+            } catch (error) {
+
+                showError(error);
+
+            } finally {
+
+                button.disabled = false;
+            }
+        });
+    }
+
+    if (clearCartBtn) {
+
+        clearCartBtn.addEventListener("click", async () => {
+
+            if (!confirm("Удалить все товары из корзины?")) {
+                return;
+            }
+
+            clearCartBtn.disabled = true;
+
+            try {
+
+                await request("/cart", {
+                    method: "DELETE"
+                });
+
+                await renderCart();
+
+            } catch (error) {
+
+                showError(error);
+
+            } finally {
+
+                clearCartBtn.disabled = false;
+            }
+        });
+    }
+
+
+    if (checkoutBtn) {
+
+        checkoutBtn.addEventListener("click", async () => {
+
+            checkoutBtn.disabled = true;
+
+            try {
+
+                const result = await request("/orders", {
+                    method: "POST",
+                    body: JSON.stringify({})
+                });
+
+                alert(
+                    `Заказ №${result.orderId} успешно оформлен!\n` +
+                    `Итого: ${money(result.total)} рублей.`
+                );
+
+                await renderCart();
+
+            } catch (error) {
+
+                if (error.status === 401) {
+
+                    alert("Для оформления заказа войдите в аккаунт.");
+
+                    location.href = "index.html?auth=1";
+
+                } else {
+
+                    showError(error);
+                }
+
+            } finally {
+
+                checkoutBtn.disabled = false;
+            }
+        });
+    }
+
+
+    const authModal = $("#authModal");
+    const openAuthBtn = $("#openAuthBtn");
+    const authBackdrop = $("#authBackdrop");
+
+    const authForm = $("#authForm");
+    const authTitle = $("#authTitle");
+
+    const authConfirm = $("#authConfirm");
+    const confirmGroup = $("#confirmGroup");
+
+    const switchAuthMode = $("#switchAuthMode");
+    const authSubmitBtn = $("#authSubmitBtn");
+
+    let isRegister = false;
+
+    function setAuthMode(register) {
+
+        isRegister = register;
+
+        if (authTitle) {
+            authTitle.textContent = register
+                ? "Регистрация"
+                : "Авторизация";
+        }
+
+        if (confirmGroup) {
+            confirmGroup.hidden = !register;
+        }
+
+        if (authConfirm) {
+            authConfirm.required = register;
+            authConfirm.value = "";
+        }
+
+        if (authSubmitBtn) {
+            authSubmitBtn.textContent = register
+                ? "Зарегистрироваться"
+                : "Войти";
+        }
+
+        if (switchAuthMode) {
+            switchAuthMode.textContent = register
+                ? "Есть аккаунт? Войти"
+                : "Ещё нет аккаунта? тык сюда";
+        }
+    }
+
+    if (openAuthBtn && authModal) {
+
+        openAuthBtn.addEventListener("click", async () => {
+
+            const user = await loadUser();
+
+            if (user) {
+                location.href = "profile.html";
+                return;
+            }
+
+            setAuthMode(false);
+            authModal.hidden = false;
+        });
+    }
+
+    if (authBackdrop && authModal) {
+
+        authBackdrop.addEventListener("click", () => {
+            authModal.hidden = true;
+        });
+    }
+
+    if (switchAuthMode) {
+
+        switchAuthMode.addEventListener("click", () => {
+            setAuthMode(!isRegister);
+        });
+    }
+
+    if (authForm) {
+
+        authForm.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            const email = $("#authLogin").value.trim();
+            const password = $("#authPassword").value;
+
+            if (isRegister && password !== authConfirm.value) {
+
+                alert("Пароли не совпадают.");
+
+                return;
+            }
+
+            authSubmitBtn.disabled = true;
+
+            try {
+
+                const endpoint = isRegister
+                    ? "/register"
+                    : "/login";
+
+                await request(endpoint, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        email,
+                        password
+                    })
+                });
+
+                await loadUser();
+
+                location.href = "profile.html";
+
+            } catch (error) {
+
+                showError(error);
+
+            } finally {
+
+                authSubmitBtn.disabled = false;
+            }
+        });
+    }
+
+    const profileForm = $("#profileForm");
+    const logoutBtn = $("#logoutBtn");
+    const deleteProfileBtn = $("#deleteProfileBtn");
+
+    async function initProfile() {
+
+        if (!profileForm) return;
+
+        const user = await loadUser();
+
+        if (!user) {
+
+            location.href = "index.html?auth=1";
+
+            return;
+        }
+
+        $("#fullName").value = user.Name_Surname || "";
+        $("#phone").value = user.Phone || "";
+        $("#email").value = user.Email || "";
+        $("#password").value = "";
+    }
+
+    if (profileForm) {
+
+        initProfile();
+
+        profileForm.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            const button = $("button[type='submit']", profileForm);
+
+            button.disabled = true;
+
+            try {
+
+                await request("/profile", {
+                    method: "PUT",
+
+                    body: JSON.stringify({
+                        name: $("#fullName").value.trim(),
+                        phone: $("#phone").value.trim(),
+                        email: $("#email").value.trim(),
+                        password: $("#password").value
+                    })
+                });
+
+                $("#password").value = "";
+
+                alert("Данные профиля успешно сохранены.");
+
+                await loadUser();
+
+            } catch (error) {
+
+                showError(error);
+
+            } finally {
+
+                button.disabled = false;
+            }
+        });
+    }
+
+    if (logoutBtn) {
+
+        logoutBtn.addEventListener("click", async () => {
+
+            try {
+
+                await request("/logout", {
+                    method: "POST"
+                });
+
+                currentUser = null;
+
+                location.href = "index.html";
+
+            } catch (error) {
+
+                showError(error);
+            }
+        });
+    }
+    if (deleteProfileBtn) {
+
+        deleteProfileBtn.addEventListener("click", async () => {
+
+            if (!confirm("Вы действительно хотите удалить профиль?")) {
+                return;
+            }
+
+            try {
+
+                await request("/profile", {
+                    method: "DELETE"
+                });
+
+                currentUser = null;
+
+                alert("Профиль удалён.");
+
+                location.href = "index.html";
+
+            } catch (error) {
+
+                showError(error);
+            }
+        });
+    }
+
+    loadUser().then(user => {
+
+        const params = new URLSearchParams(location.search);
+
+        if (
+            params.get("auth") === "1" &&
+            authModal &&
+            !user
+        ) {
+
+            setAuthMode(false);
+
+            authModal.hidden = false;
+
+            params.delete("auth");
+
+            const query = params.toString();
+
+            history.replaceState(
+                {},
+                "",
+                location.pathname +
+                (query ? "?" + query : "")
+            );
+        }
     });
-  }
+
 });
